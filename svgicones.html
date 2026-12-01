@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Progresso - Ícones SVG</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      background-color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Fredoka', sans-serif;
+    }
+
+    /* Contêiner principal com exatamente 40px de distância entre cada grupo */
+    .stats-bar {
+      display: flex;
+      align-items: center;
+      gap: 40px;
+      background-color: #ffffff;
+    }
+
+    .stat-item {
+      display: flex;
+      align-items: center;
+      gap: 6px; /* Distância curta entre o ícone e o seu respectivo número */
+    }
+
+    .stat-icon {
+      width: 60px;
+      height: 60px;
+      display: block;
+      flex-shrink: 0;
+    }
+
+    .stat-text {
+      font-family: 'Fredoka', sans-serif;
+      font-weight: 700;
+      font-size: 30px;
+      line-height: 1;
+    }
+
+    /* Animação circular ao redor da chama */
+    @keyframes pulse-aura {
+      0%, 100% {
+        transform: scale(0.92);
+        opacity: 0.35;
+      }
+      50% {
+        transform: scale(1.08);
+        opacity: 0.75;
+      }
+    }
+
+    @keyframes flicker {
+      0%, 100% {
+        transform: scaleY(1) skewX(0deg);
+      }
+      50% {
+        transform: scaleY(1.04) skewX(-2deg);
+      }
+    }
+
+    .flame-aura {
+      transform-origin: 50px 52px;
+      animation: pulse-aura 1.8s infinite ease-in-out;
+    }
+
+    .flame-body {
+      transform-origin: 50px 75px;
+      animation: flicker 1.2s infinite ease-in-out;
+    }
+  </style>
+</head>
+<body>
+  <div class="stats-bar">
+    
+    <!-- ==================== 1. ÍCONE DE CHAMA (60x60) ==================== -->
+    <div class="stat-item">
+      <svg class="stat-icon" width="60" height="60" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <g id="icon-flame">
+          <circle class="flame-aura" cx="50" cy="52" r="36" fill="#FF9600" />
+          <circle class="flame-aura" cx="50" cy="52" r="28" fill="#FFC800" style="animation-delay: 0.4s;" />
+
+          <g class="flame-body">
+            <path d="M50 18C50 18 74 38 74 58C74 71.2548 63.2548 82 50 82C36.7452 82 26 71.2548 26 58C26 49 31 40 35 36C34 42 38 45 38 45C38 45 37 29 50 18Z"
+                  fill="#FF6B00" stroke="#CC4400" stroke-width="3.5" stroke-linejoin="round" />
+            <path d="M50 42C50 42 62 52 62 63C62 69.6274 56.6274 75 50 75C43.3726 75 38 69.6274 38 63C38 56 44 48 50 42Z"
+                  fill="#FFD000" />
+            <ellipse cx="44" cy="61" rx="2.5" ry="5" transform="rotate(-15 44 61)" fill="#FFF5B8" />
+          </g>
+        </g>
+      </svg>
+      <span class="stat-text" style="color: #CC4400;">15</span>
+    </div>
+
+    <!-- ==================== 2. ÍCONE DE MOEDA COM COROA (60x60) ==================== -->
+    <div class="stat-item">
+      <svg class="stat-icon" width="60" height="60" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <g id="icon-coin">
+          <circle cx="52" cy="52" r="30" fill="#D99B00" />
+          <circle cx="49" cy="50" r="30" fill="#fcd106" stroke="#B88200" stroke-width="3.5" />
+          <circle cx="49" cy="50" r="21" fill="#fcd106" stroke="#E0A100" stroke-width="2.5" />
+
+          <!-- Ilustração minimalista de uma coroa (#FFF2A6) -->
+          <path d="M36 57L38.5 41L45.5 47.5L49 39L52.5 47.5L59.5 41L62 57H36Z"
+                fill="#FFF2A6" stroke="#FFF2A6" stroke-width="2" stroke-linejoin="round" />
+          <rect x="36" y="59" width="26" height="3.5" rx="1.75" fill="#FFF2A6" />
+
+          <path d="M32 34C36 29 42 26 49 26" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round" opacity="0.8" />
+        </g>
+      </svg>
+      <span class="stat-text" style="color: #D99B00;">1000</span>
+    </div>
+
+    <!-- ==================== 3. ÍCONE DE CÉREBRO (60x60) + PERCENTUAL ==================== -->
+    <div class="stat-item">
+      <svg class="stat-icon" width="60" height="60" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <g id="icon-brain">
+          <g id="brain-two-hemispheres" transform="translate(2.5, 1) scale(0.95)" stroke="#d63a65" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round">
+
+            <!-- BANDA ESQUERDA -->
+            <g id="brain-left">
+              <path d="M46.5 23C46.5 16.5 41.5 13 36 13C30.5 13 26.5 16.5 25.5 21.5C18.5 22 13.5 27.5 14 34.5C11.5 38 11.5 43 13 47C10.5 52 10.5 58 12.5 63C11.5 72 17 80 26 82C27.5 87 32 90 37.5 90C43 90 46.5 86 46.5 80V23Z"
+                    fill="#ff99b7" />
+              <path d="M25.5 21.5C28.5 22 31 23.5 33 25.5" fill="none" />
+              <path d="M14 34.5C15.5 37.5 17.5 39.5 20.5 41" fill="none" />
+              <path d="M13 47C14 49 15.5 50.5 17 51.5" fill="none" />
+              <path d="M12.5 63C14.5 64 16.5 64.5 18.5 64.5" fill="none" />
+              <path d="M26 82C26 78.5 26.8 76 28 74" fill="none" />
+              <path d="M46.5 31C43.5 28.5 39 28.5 36.5 30.5" fill="none" />
+              <path d="M24 37.5C30 36.5 35 40 36.5 45.5C38 50.5 42 52 46.5 50.5" fill="none" />
+              <path d="M34 36.5C33.5 38.5 33.8 40 34.5 41.5" fill="none" />
+              <path d="M26 53.5C25.5 61.5 31.5 68 40 68C42.5 68 44.8 67.2 46.5 66" fill="none" />
+              <path d="M20.5 59C22.5 60 24.5 60.2 26.5 59.8" fill="none" />
+              <path d="M33.5 67C32 69 31.2 71.5 31 74" fill="none" />
+            </g>
+
+            <!-- BANDA DIREITA -->
+            <g id="brain-right">
+              <path d="M53.5 23C53.5 16.5 58.5 13 64 13C69.5 13 73.5 16.5 74.5 21.5C81.5 22 86.5 27.5 86 34.5C88.5 38 88.5 43 87 47C89.5 52 89.5 58 87.5 63C88.5 72 83 80 74 82C72.5 87 68 90 62.5 90C57 90 53.5 86 53.5 80V23Z"
+                    fill="#ff99b7" />
+              <path d="M74.5 21.5C71.5 22 69 23.5 67 25.5" fill="none" />
+              <path d="M86 34.5C85 34.2 84 34.2 83 34.5" fill="none" />
+              <path d="M87 47C86 49 84.5 50.5 83 51.5" fill="none" />
+              <path d="M87.5 63C85.5 64 83.5 64.5 81.5 64.5" fill="none" />
+              <path d="M74 82C73 76.5 74.5 72.5 78 70.5" fill="none" />
+              <path d="M53.5 31C56.5 28.5 61 28.5 63.5 30.5" fill="none" />
+              <path d="M76 37.5C70 36.5 65 40 65 46C65 49.5 66.5 52 68.5 54" fill="none" />
+              <path d="M64 37.5C65.2 38.5 66.2 39.5 67 40.5" fill="none" />
+              <path d="M74 56.5C73.5 63.5 67.5 68 60 68C57.5 68 55.2 67.2 53.5 66" fill="none" />
+              <path d="M64.5 67.5C65.5 69.2 66 71 66.2 72.8" fill="none" />
+            </g>
+
+          </g>
+        </g>
+      </svg>
+      <span id="brain-percent" class="stat-text" style="color: #d63a65;">50%</span>
+    </div>
+
+  </div>
+
+  <script>
+    function atualizarPercentualCerebro(valor) {
+      const el = document.getElementById('brain-percent');
+      if (el) {
+        el.textContent = `${valor}%`;
+      }
+    }
+
+    // Exemplo: atualizarPercentualCerebro(50);
+  </script>
+</body>
+</html>
